@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101416">
+  <title>Dotadle — угадай героя Dota 2</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="heroes.js"></script>
+  <script defer src="logic.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header><div class="top wrap">
+    <div class="brand"><span class="rune" aria-hidden="true"></span> DOTADLE</div>
+    <button id="help" class="quiet"><b aria-hidden="true">?</b> Правила</button>
+  </div></header>
+  <main class="wrap">
+    <section class="banner">
+      <div class="art" aria-hidden="true"></div>
+      <div class="intro"><p class="eyebrow"><i></i> DOTA 2 &nbsp;/&nbsp; <span id="round-kind"></span></p><h1>Угадай героя<span>.</span></h1>
+      <p>Выбери героя, сравни подсказки и найди ответ.<br>Можно угадывать до самой победы.</p></div>
+    </section>
+    <nav class="modes" aria-label="Режим игры">
+      <button data-mode="classic"><span aria-hidden="true">❖</span> Классика</button>
+      <button data-mode="quote"><span aria-hidden="true">❝</span> Цитата</button>
+      <button data-mode="ability"><span aria-hidden="true">ϟ</span> Способность</button>
+      <button data-mode="portrait"><span aria-hidden="true">▣</span> Портрет</button>
+    </nav>
+    <section class="play" aria-labelledby="prompt">
+      <div class="section-head"><h2 id="prompt"></h2><span class="count">Попыток <strong id="count">0</strong></span></div>
+      <div id="clue" hidden></div>
+      <form id="form" autocomplete="off">
+        <label class="entry"><span class="search-icon" aria-hidden="true"></span><input id="query" type="text" placeholder="Введи имя героя…" aria-label="Имя героя" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" spellcheck="false"></label>
+        <button class="primary" type="submit">Угадать</button>
+        <div id="options" role="listbox" aria-label="Подходящие герои" hidden></div>
+      </form>
+      <p id="message" role="status"></p>
+      <div id="starters"><span>Первый ход</span><div id="picks"></div></div>
+      <button class="primary" id="next" hidden>Ещё раунд</button>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <div class="section-head"><h2 id="history-title">История попыток</h2></div>
+      <div id="legend"><span><i class="yes">✓</i> Совпадает</span><span><i class="some">≈</i> Частично</span><span><i class="no">×</i> Отличается</span></div>
+      <div id="board"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>DOTADLE</span><span>Фан-игра по Dota 2 · Valve</span></footer>
+  <dialog id="rules"><h2>Как играть</h2><p>Выбери режим и введи имя героя на английском. Можно искать и по сокращениям, например «AM». Нажми на героя в списке или выбери его стрелками и нажми Enter.</p>
+  <p>В классике каждый ход открывает сравнение с загаданным героем. Знак ≈ означает, что совпала часть рас или позиций. Стрелки показывают, вышел ли загаданный герой позже (↑) или раньше (↓).</p>
+  <p>В остальных режимах опознай героя по реплике, иконке способности или фрагменту портрета. С каждой ошибкой видно больше портрета. Попытки не ограничены.</p><form method="dialog"><button class="primary">Понятно</button></form></dialog>
+</body>
+</html>
