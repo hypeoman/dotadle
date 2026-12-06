@@ -9,12 +9,15 @@ for (const file of ["heroes.js", "logic.js"]) {
 }
 vm.runInContext(`
   assert.equal(byKey.size, HEROES.length);
+  assert.ok(eligible("quote").some(hero => hero.quoteRu));
+  assert.ok(eligible("quote").some(hero => !hero.quoteRu));
   for (const hero of HEROES) {
     assert.ok(attributes[hero.attr] && genders[hero.gender] && difficulties[hero.complexity]
       && hero.species && hero.positions.length && hero.positions.every(position => positions[position])
       && Number.isInteger(hero.year));
     assert.ok(exists("assets/heroes/" + hero.key + ".png"));
     if (hero.ability) assert.ok(exists("assets/abilities/" + hero.key + ".png"));
+    if (hero.quoteRu !== undefined) assert.ok(hero.quote && /[а-яё]/iu.test(hero.quoteRu));
     assert.ok(compare(hero, hero).every(cell => cell[1] === "yes"));
   }
   for (const mode of Object.keys(modes)) {

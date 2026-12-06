@@ -35,6 +35,7 @@ function picture(hero, folder = "heroes") {
 }
 
 let matches = [], active = -1;
+let englishQuoteRound;
 function closeOptions() {
   matches = [];
   active = -1;
@@ -86,9 +87,25 @@ function drawClue(hero, round, won) {
   clue.replaceChildren();
   clue.hidden = state.mode === "classic";
   if (state.mode === "quote") {
-    const quote = node("blockquote", "«" + hero.quote + "»");
-    quote.lang = "en";
-    clue.append(quote);
+    const quote = node("blockquote");
+    quote.id = "quote-text";
+    quote.setAttribute("aria-live", "polite");
+    const toggle = node("button", undefined, "quiet quote-language");
+    toggle.type = "button";
+    toggle.hidden = !hero.quoteRu;
+    toggle.setAttribute("aria-controls", quote.id);
+    function updateQuote() {
+      const russian = hero.quoteRu && englishQuoteRound !== round;
+      quote.lang = russian ? "ru" : "en";
+      quote.textContent = "«" + (russian ? hero.quoteRu : hero.quote) + "»";
+      toggle.textContent = russian ? "Показать оригинал" : "Показать перевод";
+    }
+    toggle.onclick = () => {
+      englishQuoteRound = englishQuoteRound === round ? undefined : round;
+      updateQuote();
+    };
+    updateQuote();
+    clue.append(quote, toggle);
   }
   if (state.mode === "ability") {
     const img = picture(hero, "abilities");
