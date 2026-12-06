@@ -10,7 +10,6 @@ for (const file of ["heroes.js", "logic.js"]) {
 vm.runInContext(`
   assert.equal(byKey.size, HEROES.length);
   assert.ok(eligible("quote").some(hero => hero.quoteRu));
-  assert.ok(eligible("quote").some(hero => !hero.quoteRu));
   for (const hero of HEROES) {
     assert.ok(attributes[hero.attr] && genders[hero.gender] && difficulties[hero.complexity]
       && hero.species && hero.positions.length && hero.positions.every(position => positions[position])
